@@ -1,0 +1,27 @@
+# Python runtime data
+__pycache__/
+*.py[cod]
+
+# Uploaded presentations and saved classroom notes (local user data)
+uploads/
+whiteboard.txt
+
+# Runtime output
+server-runtime*.log
+server-runtime*.err.log
+adb-install-*.txt
+
+# Android build output and local machine configuration
+phone-android/.gradle/
+phone-android/local.properties
+phone-android/**/build/
+phone-android/.idea/
+*.apk
+*.aab
+*.zip
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

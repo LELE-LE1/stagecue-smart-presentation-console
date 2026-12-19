@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f3f6f3">
+<title>StageCue · 电脑控制台</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="host-shell">
+  <header class="host-top"><div class="brand"><div class="brand-mark" aria-hidden="true">SC</div><div><div class="brand-name">StageCue</div><div class="brand-sub">智能演讲控制台</div></div></div><div class="host-status"><span id="host-dot" class="status-dot offline"></span><strong id="host-connection">等待手机连接</strong><span id="host-connection-detail">配对后开始遥控</span></div></header>
+  <section class="host-heading"><div><div class="eyebrow">PRESENTATION CONTROL ROOM</div><h1>演讲控制台</h1><p>电脑负责放映，手机负责掌控节奏。</p></div><div class="heading-actions"><button class="button button-quiet" id="start-show" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 6 10 6-10 6V6Z"/></svg>开始放映</button><button class="button button-teal" id="fullscreen-show" type="button">全屏演示</button><button class="button button-danger" id="end-show" type="button">结束放映</button></div></section>
+  <main class="host-grid">
+    <div class="host-main">
+      <section class="panel live-panel"><div class="panel-heading"><h2>当前演示状态</h2><span id="mode-caption">等待选择 PPT</span></div><div class="host-slide deck-preview"><div class="deck-empty" id="host-deck-empty"><strong>选择一个 PPT 开始演示</strong><span>上传后电脑端和手机端会同步显示真实幻灯片</span></div><img id="host-slide-image" class="deck-image" alt="当前幻灯片" hidden><span id="host-laser-dot" class="laser-dot" hidden></span></div><div class="slide-meta"><span>第 <b id="host-slide-number">—</b> 张</span><span id="host-total">尚未加载文件</span></div><div class="bar"><span id="host-progress"></span></div></section>
+      <section class="host-controls" aria-label="电脑端演示控制"><button class="button" data-action="previous" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14 18-6-6 6-6"/></svg>上一页</button><button class="button button-primary" data-action="next" type="button">下一页 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m10 6 6 6-6 6"/></svg></button><button class="button" id="jump-button" type="button">跳转页码</button></section>
+      <section class="panel event-panel"><div class="panel-heading"><h2>操作记录</h2><span>最近活动</span></div><div class="event-list" id="event-list" aria-live="polite"></div></section>
+    </div>
+    <aside class="host-side">
+      <section class="panel connect-panel"><div class="connect-top"><h2>手机连接</h2><span class="connect-tag">同一 Wi-Fi</span></div><div class="pair-code" aria-label="手机配对码"><span class="status-dot"></span><b id="pair-code">------</b></div><p class="pair-help">在手机浏览器打开下方地址，输入此配对码。配对后手机即可控制电脑放映。</p><div class="url-list" id="url-list"></div><div class="host-subrow" style="margin-top:14px"><span class="muted" style="font-size:12px">已配对设备：<strong id="paired-count">0</strong></span><button class="button" id="unpair-button" type="button">断开手机</button></div></section>
+      <section class="panel upload-panel"><div class="panel-heading"><h2>选择演示文稿</h2><span>电脑端加载</span></div><p class="upload-help">选择 .ppt 或 .pptx 文件，系统会生成网页和手机端都能实时查看的幻灯片预览。</p><form id="deck-upload-form" class="upload-form"><input id="deck-file" type="file" accept=".ppt,.pptx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"><button class="button button-teal" type="submit">加载 PPT</button></form><div id="upload-status" class="upload-status">尚未选择文件</div></section>
+      <section class="panel session-panel"><h2>演讲辅助</h2><div class="session-metrics"><div class="metric"><span>计时</span><strong id="host-timer">00:00</strong></div><div class="metric"><span>下一张</span><strong id="host-next-title" style="font-size:15px">可靠传输与确认机制</strong></div></div><div class="host-subrow"><button class="button button-quiet" data-action="timer_toggle" type="button">开始 / 暂停计时</button><button class="button" data-action="timer_reset" type="button">归零</button></div><div class="mode-row"><div class="mode-label"><strong>控制目标</strong><span>网页已选 PPT · 电脑和手机实时同步</span></div><span id="deck-sync-status" class="connect-tag">等待文件</span></div><div class="warning">激光笔会显示在电脑端和手机端的当前幻灯片上，翻页和跳转会实时同步。</div></section>
+      <section class="panel whiteboard-panel"><div class="panel-heading"><h2>白板 / 作业</h2><span>可保存</span></div><textarea id="host-whiteboard" rows="6" placeholder="写下要留给同学的作业、重点或提醒…"></textarea><div class="whiteboard-actions"><button class="button button-teal" id="host-whiteboard-save" type="button">保存白板</button><button class="button" id="host-whiteboard-clear" type="button">清空</button></div></section>
+    </aside>
+  </main>
+  <footer class="host-footer"><span>StageCue · 本地局域网控制</span><span>当前展示来自网页选择的 PPT 文件；电脑端和手机端共享同一页码状态。</span></footer>
+</div>
+<section id="presentation-stage" class="presentation-stage" hidden aria-label="全屏演示"><div class="presentation-toolbar"><strong id="stage-deck-name">StageCue</strong><span id="stage-page">— / —</span><button id="stage-exit" class="stage-exit" type="button">退出全屏</button></div><div class="presentation-canvas"><div id="stage-empty" class="stage-empty">请先选择 PPT</div><img id="stage-image" alt="全屏幻灯片" hidden><span id="stage-laser-dot" class="laser-dot" hidden></span></div><div class="presentation-hint">← / → 翻页　·　Esc 退出全屏</div></section>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script>window.STAGECUE_HOST_TOKEN="__HOST_TOKEN__";window.STAGECUE_PAIR_CODE="__PAIR_CODE__";window.STAGECUE_PHONE_URLS=__PHONE_URLS__;</script><script src="/host.js" defer></script>
+</body>
+</html>
+

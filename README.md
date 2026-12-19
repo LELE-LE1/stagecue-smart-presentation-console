@@ -2,6 +2,16 @@
 
 StageCue 是一个运行在 Windows 电脑上的局域网演讲控制台：在电脑网页选择 .ppt/.pptx 文件，服务端用 PowerPoint 将每张幻灯片渲染成网页图片，电脑端和手机端通过同一份状态实时同步。
 
+## 界面预览
+
+电脑端演讲控制台：
+
+![电脑端演讲控制台界面预览](preview/host-dashboard.png)
+
+手机端遥控器：
+
+![手机端遥控器界面预览](preview/remote-controller.png)
+
 ## 启动
 
 最简单的方式是双击 [Start-StageCue.bat](Start-StageCue.bat)。它会自动启动电脑端服务，等待端口就绪后打开电脑控制台网页；如果服务已经运行，则只打开现有控制台，不会重复启动。
